@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI News</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+         #container {
+            background-color: black;
+            display: grid;
+            height: 100vh;
+        }
+        .principal_destaque {
+            display: flex;
+            flex-direction: column;
+            background-color: black;
+            grid-area: 1 / 1 / 3 / 3;
+            align-items: center;
+            justify-content: center;
+           padding: 20px;
+        }
+        .new2 {
+            background-color: black;
+            grid-area: 1 / 3 / 2 / 4;
+           
+            justify-content: center;
+            align-items: center;
+
+        }
+        .new3 {
+            background-color: blueviolet;
+            grid-area: 1 / 4 / 2 / 5;
+            align-items: center;
+        }
+        .patrocinio {
+            background-color: blue;
+            grid-area: 2 / 3 / 3 / 5;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .video {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            align-content: center;
+            background-color: black;
+            grid-area: 3 / 1 / 4 / 3;
+        }
+        .sidebar {
+            background-color: coral;
+            grid-area: 3 / 3 / 4 / 5;
+        }
+        img {
+            height: 500px;
+        }
+        h1, h2, h3, h4 {
+            text-align: center;
+            color: white;
+        }
+        #mud09 {
+            height: 100px;
+            align-content: center;
+            background-color: rgb(58, 50, 50);
+            flex-flow: row wrap;
+            text-align: center;
+            justify-content: center;
+        }
+
+        @media screen and (max-width:750px){
+            .principal_destaque{ grid-area: 1 / 1 / 2 / 2;}
+            .new2 { grid-area: 2 / 1 / 3 / 2;}
+            .new3{grid-area: 3 / 1 / 4 / 2;}
+            .patrocinio {grid-area: 4 / 1/ 5/ 2;}
+            .video{grid-area: 5 / 1 / 6 / 2;}
+            .sidebar {grid-area: 6 / 1 / 7 / 2;}
+    }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div class="principal_destaque"> 
+            <h1> Tesla inovando</h1> <br>
+            <img src="tesla_car.avif"> <br>
+            <h2> Tesla promete lançamento de carro que faz manobras no ar até 2028</h2>
+        </div>
+
+        <div class="new2">
+            <div id="mud09">
+            <h2>Surpresa do dia</h2>
+            </div>
+
+            <h3>Meta e novos modelos: <br> <br>
+            Mark Zuckerberg afirmou que a Meta atingiu a "fronteira" da IA e anunciou o modelo Muse Wonder.</h3>
+        </div>
+        <div class="new3">
+            <div id="mud09">
+                <h2>Em alta</h2>
+            </div>
+
+            <h3>OpenAI e Sora: <br> <br>
+            A OpenAI planeja relançar o gerador de vídeos Sora, desta vez voltado para a indústria cinematográfica de Hollywood.</h3>
+        </div>
+        <div class="patrocinio">
+            <h2> Sabor & Sabores</h2> <br> 
+            <h4> Melhor lanche para jovens</h4>
+        </div>
+
+        <div class="video">
+            <video width="560" height="315" controls>
+                <source src="teslacar_video.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="sidebar">
+
+            <h1>Chegada do iPhone Duo (O dobrável da Apple) </h1> <br>
+
+            <h3>Após anos de rumores, a Apple finalmente iniciou a pré-venda do iPhone Duo, o seu primeiro celular dobrável.</h3>
+        </div>
+    </div>
+</body>
+
+</html>

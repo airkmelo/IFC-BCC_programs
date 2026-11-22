@@ -1,0 +1,11 @@
+def expo(v,n):
+    if n == 0:
+        return 1
+    else:
+        return v * expo(v,n-1)
+
+def main():
+
+    print(expo(2,4))
+main()
+ 

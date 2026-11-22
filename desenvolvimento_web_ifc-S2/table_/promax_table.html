@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tableplusform</title>
+</head>
+<body>
+    <table border="1">
+
+        <thead>
+            <tr>
+                <th colspan="9"> Painel de Controle de Projetos e Recursos</th>
+            </tr>
+            <tr>
+
+                <th colspan="2" rowspan="2"> Identificador</th>
+                <th colspan="5"> Detalhamento Técnico</th>
+                <th colspan="2"> Gestão de Prazos</th>
+            </tr>
+            <tr> 
+                
+                <th colspan="1"> Setor </th>
+                <th colspan="2"> Especificação </th>
+                <th colspan="2"> Responsável </th>
+                <th colspan="1"> Início </th>
+                <th colspan="1"> Entrega </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="2" rowspan="2">001</td>
+                <td rowspan="3">Sistemas</td>
+                <td colspan="2">Backend API</td>
+                <td colspan="2">Equipe A</td>
+                <td>Maio</td>
+                <td>Junho</td>
+            </tr>
+            <tr> 
+                <td colspan="2"> Frontend Web</td>
+                <td colspan="2"> Equipe B</td>
+                <td colspan="2"> Aguardando Design</td>
+            </tr>
+            <tr>
+
+                <td colspan="2"> 002</td>
+                <td colspan="2"> Banco de Dados</td>
+                <td colspan="2"> DBA Senior </td>
+                <td > Abril</td>
+                <td > Agosto</td>
+            </tr>
+            <tr>
+                <td colspan="2" rowspan="2"> 003</td>
+                <td> Suporte</td>
+                <td colspan="2"> Migração Cloud</td>
+                <td colspan="2"> Analista X</td>
+                <td> Junho</td>
+                <td> Julho</td>
+            </tr>
+            <tr>
+                <td colspan="7"><i> Alerta: Backup crítico programado para o fim de semana </i></td>
+            </tr>
+            <tr>
+
+                <td colspan="2"> 004</td>
+                <td rowspan="2"> Hardware</td>
+                <td colspan="2"> Rede Física</td>
+                <td colspan="2" rowspan="2"> Técnico do Campo</td>
+                <td> Maio</td>
+                <td rowspan="2"> Outubro</td>
+            </tr>
+            <tr>
+                <td colspan="2">005</td>
+                <td colspan="2">Servidores RACK</td>
+                <td >Junho</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="7"><b> Métricas de Desempenho Global </b></td>
+                <td colspan="2"> Total: 5 IDS Ativos</td>
+            </tr>
+        </tfoot>
+    </table>
+    
+    <br>
+    <hr>
+    <br>
+
+    <form action="  /salvar     " method="post">
+
+        <fieldset>
+
+            <legend>Dados do Chamado Técnico</legend>
+
+            <label for="id">ID do Solicitante:</label> <br>
+            <input type="text" id="id" name="id" required minlength="3">
+            <br> <br>
+
+
+            <label for="tilso">Título do Problema:</label> <br>
+            <input type="text" id="tilso" name="tilso" required minlength="5" placeholder="Ex: Falha no login">
+            <br> <br>
+
+
+            <label for="cati">Categoria de TI:</label> <br>
+            <select name="cati">
+
+                <option value="cati1"> Hardware</option>
+                <option value="cati2"> Software</option>
+                <option value="cati3"> Login</option>
+            </select>
+            <br> <br>
+
+            
+            <label for="impacsist">Impacto no Sistema:</label> <br>
+            <input type="radio" id="loc" name="impacsist" value="loc">
+            <label for="impacsist1">Local(Apenas eu)</label> <br>
+
+            <input type="radio" id="glob" name="impacsist" value="glob">
+            <label for="impacsist2">Global(Todo o setor)</label> 
+            <br> <br>
+            
+
+            <label for="date">Data de ocorrência</label> <br>
+            <input type="datetime-local" id="date" name="date"> <br>
+            <br> <br>
+
+            <label for="dete">Detalhamento do Erro:</label> <br>
+            <textarea id="dete" name="dete" rows="6" cols="50"></textarea>
+
+            <hr>
+
+            <input type="reset" id="reset" name="reset" value="Resetar Campos">
+            <input type="submit" id="submit" name="submit" value="Registrar Solicitação">
+
+        </fieldset>
+    </form>
+</body>
+</html>

@@ -1,0 +1,597 @@
+/*
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+#container{
+    display: grid;
+    grid-template-rows: 15% 6% 69% 10%;
+    grid-template-columns: repeat(4,1f);
+    background-color: #af1;
+    width: 1200px;
+    margin: 0 auto;
+}
+.topo{
+        background-color: #90f;
+        grid-area: 1/1/2/5;
+        height: 100%;
+}
+.menu{
+        background-color: #27f;
+        grid-area: 2/1/3/5;
+}
+.principal {
+        background-color: #a92;
+        grid-area: 3/1/4/4;
+}
+.lateral {
+        background-color: #ccc;
+        grid-area: 3/4/4/5;
+}
+.rodape {
+        background-color: #9f1;
+        grid-area: 4/1/5/5;
+}
+
+ul {
+    list-style: none;
+}
+a {
+    text-decoration: none;
+}
+*/
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+#container{
+    display: grid;
+    grid-template-rows: 15% 6% 69% 10%;
+    grid-template-columns: repeat(4, 1fr);
+    background-color: chartreuse;
+    height: 100dvh;
+
+
+    /* Estilização para deixar centralizado*/
+    /* Define os 1200px e centraliza no monitor */
+    width: 1200px;
+    max-width: 100%;
+    margin: 0 auto;
+
+}
+.topo{
+    background-color: lightsteelblue;
+    grid-area: 1 / 1 / 2 / 5;
+    height: 100%;
+}
+.menu{
+    background-color: lightblue;
+    grid-area: 2 / 1 / 3 / 5;
+    
+}
+.menu ul{
+    list-style: none;
+
+}
+.principal{
+    background-color: lightcoral;
+    grid-area: 3/1/4/4;
+}
+.lateral{
+    background-color: aqua;
+    grid-area: 3/4/4/5;
+}
+.rodape{
+    background-color: lightgrey;
+    grid-area: 4/1/5/5;
+}
+
+
+
+body {
+  /* Fundo da tela cheia nas laterais que sobram */
+  background-color: #2b2b2b; 
+}
+
+
+/* Estilização Menu */
+.menu {
+  background-color: #ffffff;
+  display: flex;
+ align-items: center;       /* Centraliza verticalmente na barra */
+  justify-content: center;   /* Centraliza horizontalmente no meio do site */
+  padding: 0 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* Lista alinhada horizontalmente */
+.menu ul {
+  display: flex;
+  list-style: none;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+/* Estilo de cada link */
+.menu a {
+  display: inline-block;
+  text-decoration: none;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #226342;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  position: relative;
+  transition: all 0.25s ease-in-out;
+}
+
+/* Efeito ao passar o mouse (Hover) */
+.menu a:hover {
+  color: #226342;
+  background-color: #5b9b80;
+}
+
+/* Item ativo/selecionado (opcional) */
+.menu a.ativo {
+  color: #226342;
+  font-weight: 600;
+}
+
+/* Linha sutil indicadora embaixo do item ativo ou no hover */
+.menu a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: #0c5234;
+  transition: all 0.25s ease-in-out;
+  transform: translateX(-50%);
+}
+
+.menu a:hover::after,
+.menu a.ativo::after {
+  width: 60%;
+}
+
+
+
+/*-------------------------------------------   TOPO   --------------------------------*/
+/* Cabeçalho temático */
+.topo {
+    grid-area: 1 / 1 / 2 / 5;
+    background: linear-gradient(135deg, #2d4739 0%, #1f3328 100%); /* Verde botânico profundo */
+    color: #f7f4ed; /* Bege suave */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 2rem;
+    border-bottom: 2px solid #c8b087; /* Linha sutil em dourado envelhecido */
+    position: relative;
+}
+
+/* Caixa interna para agrupar o ícone e os textos */
+.header-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    text-align: left;
+}
+
+/* Ícone/Emblema */
+.emblema {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: rgba(200, 176, 135, 0.18);
+    border: 1px solid rgba(200, 176, 135, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icone-cha {
+    font-size: 1.6rem;
+}
+
+/* Nome da marca */
+.titulo-cha {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #fbf9f4;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Slogan / Subtítulo */
+.subtitulo-cha {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #c8b087; /* Tom de camomila/dourado */
+    margin-top: 0.3rem;
+}
+/*-------------------------------------------   Principal   --------------------------------*/
+/* Área Principal */
+.principal {
+    grid-area: 3 / 1 / 4 / 4;
+    background-color: #fbf9f5; /* Fundo marfim/pergaminho suave */
+    padding: 2rem;
+    overflow-y: auto; /* Permite rolagem interna se a janela for pequena */
+}
+
+/* Cabeçalho da seção */
+.secao-titulo {
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #e7ded0;
+    padding-bottom: 0.75rem;
+}
+
+.secao-titulo h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.6rem;
+    color: #24352b; /* Verde bem escuro */
+    margin-bottom: 0.25rem;
+}
+
+.secao-titulo p {
+    font-size: 0.95rem;
+    color: #6d665a;
+    font-style: italic;
+}
+
+/* Grade de Cards */
+.vitrine-chas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+/* Estilo individual do Card */
+.card-cha {
+    background-color: #ffffff;
+    border: 1px solid #ece4d8;
+    border-radius: 8px;
+    padding: 1.2rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-cha:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(45, 71, 57, 0.1);
+    border-color: #c8b087;
+}
+
+/* Ícone do card */
+.icone-card {
+    font-size: 1.8rem;
+    background-color: #f2ede4;
+    padding: 0.5rem;
+    border-radius: 8px;
+    line-height: 1;
+}
+
+/* Informações do texto */
+.card-info {
+    flex: 1;
+}
+
+.categoria-cha {
+    display: inline-block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8c734b; /* Dourado suave */
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.card-info h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    color: #2d4739;
+    margin-bottom: 0.35rem;
+}
+
+.card-info p {
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: #555047;
+    margin-bottom: 0.75rem;
+}
+
+/* Destaque de temperatura e tempo */
+.detalhes-preparo {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #7a7062;
+    background-color: #faf7f2;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    width: fit-content;
+}
+
+/*-------------------------------------------   Aside   --------------------------------*/
+
+/* Área Lateral */
+.lateral {
+    grid-area: 3 / 4 / 4 / 5;
+    background-color: #f4efe6; /* Tom pergaminho/aveia suave */
+    border-left: 1px solid #e7ded0;
+    padding: 1.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    overflow-y: auto;
+}
+
+/* Blocos internos da lateral */
+.card-lateral {
+    background-color: #ffffff;
+    border: 1px solid #e8e0d4;
+    border-radius: 8px;
+    padding: 1.1rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+.card-lateral h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.1rem;
+    color: #2d4739;
+    margin-bottom: 0.6rem;
+    border-bottom: 1px solid #f0e9df;
+    padding-bottom: 0.35rem;
+}
+
+/* Bloco em Destaque */
+.card-lateral.destaque {
+    background: linear-gradient(180deg, #ffffff 0%, #faf6ef 100%);
+    border-color: #c8b087;
+    position: relative;
+}
+
+.etiqueta-lateral {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8c734b;
+    margin-bottom: 0.4rem;
+}
+
+.nome-destaque {
+    font-weight: 600;
+    color: #24352b;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+}
+
+.desc-destaque {
+    font-size: 0.82rem;
+    line-height: 1.35;
+    color: #635b4f;
+    margin-bottom: 0.75rem;
+}
+
+.badge-preco {
+    display: inline-block;
+    background-color: #2d4739;
+    color: #f7f4ed;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+}
+
+/* Lista de Dicas */
+.lista-dicas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.lista-dicas li {
+    font-size: 0.82rem;
+    line-height: 1.35;
+    color: #555047;
+    padding-left: 0.85rem;
+    position: relative;
+}
+
+.lista-dicas li::before {
+    content: "•";
+    color: #c8b087;
+    font-size: 1.1rem;
+    position: absolute;
+    left: 0;
+    top: -0.1rem;
+}
+
+.lista-dicas strong {
+    color: #2d4739;
+}
+
+/* Bloco Horário */
+.card-lateral.horario {
+    text-align: center;
+    background-color: #faf7f2;
+}
+
+.card-lateral.horario p {
+    font-size: 0.85rem;
+    color: #635b4f;
+    margin-bottom: 0.2rem;
+}
+
+.card-lateral.horario span {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #2d4739;
+}
+
+/*-------------------------------------------   Footer   --------------------------------*/
+/* Rodapé temático */
+.rodape {
+    grid-area: 4 / 1 / 5 / 5;
+    background: linear-gradient(135deg, #1f3328 0%, #17261e 100%); /* Verde escuro a condizer com o topo */
+    border-top: 1px solid #c8b087; /* Linha dourada suave */
+    color: #e2dbce;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 2rem;
+}
+
+/* Alinhamento dos textos e ligações */
+.rodape-conteudo {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+}
+
+/* Texto de direitos de autor */
+.rodape p.copy {
+    margin: 0;
+    color: #c4baa9;
+}
+
+/* Ligações secundárias */
+.rodape-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.rodape-links a {
+    color: #c8b087;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.rodape-links a:hover {
+    color: #f7f4ed;
+    text-decoration: underline;
+}
+
+.rodape-links .separador {
+    color: rgba(200, 176, 135, 0.4);
+    font-size: 0.75rem;
+}
+
+
+/* ========================================================
+   MEDIA QUERIES - RESPONSIVIDADE
+   ======================================================== */
+
+/* 1. Tablets e Ecrãs Médios (abaixo de 900px) */
+@media (max-width: 900px) {
+  #container {
+    /* Liberta a altura fixa para permitir scroll natural */
+    height: auto;
+    min-height: 100dvh;
+    
+    /* Converte o layout geral para 1 coluna empilhada */
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto auto;
+    width: 100%;
+  }
+
+  .topo {
+    grid-area: 1 / 1 / 2 / 2;
+    padding: 1.25rem 1rem;
+  }
+
+  .menu {
+    grid-area: 2 / 1 / 3 / 2;
+    padding: 0.75rem 1rem;
+  }
+
+  .principal {
+    grid-area: 3 / 1 / 4 / 2;
+    overflow-y: visible; /* O scroll passa a ser na página inteira */
+    padding: 1.5rem 1rem;
+  }
+  .lateral {
+    grid-area: 4 / 1 / 5 / 2;
+    border-left: none;
+    border-top: 1px solid #e7ded0; /* Linha divisória horizontal */
+    overflow-y: visible;
+    padding: 1.5rem 1rem;
+  }
+  .rodape {
+    grid-area: 5 / 1 / 6 / 2;
+    padding: 1.25rem 1rem;
+  }
+}
+
+/* 2. Dispositivos Móveis / Telemóveis (abaixo de 600px) */
+@media (max-width: 600px) {
+  /* Cabeçalho compacto */
+  .header-conteudo {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+
+  .titulo-cha {
+    font-size: 1.45rem;
+  }
+  .subtitulo-cha {
+    font-size: 0.75rem;
+  }
+
+  /* Menu com quebra fluida de itens */
+  .menu ul {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .menu a {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  /* Vitrine de chás: 1 coluna em vez de 2 */
+  .vitrine-chas {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .card-cha {
+    padding: 1rem;
+  }
+
+  /* Rodapé verticalizado */
+  .rodape-conteudo {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+}
+

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const n1 = Number(prompt("Valor da compra:"));
+        console.log("Valor original:" + n1)
+        if (n1>= 500){
+               console.log("Desconto: 20%")
+               console.log(n1-(n1*0.20))
+        } else if (200 <= n1 < 500){
+            console.log("Desconto: 10%")
+            console.log(n1-(n1*0.1))
+        } else {
+            console.log("Sem desconto")
+            console.log(n1)
+        }
+
+     
+    </script>
+</body>
+</html>

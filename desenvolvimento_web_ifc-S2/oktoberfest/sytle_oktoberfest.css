@@ -1,0 +1,237 @@
+/* ==========================================================================
+   1. RESET BÁSICO E PALETA OKTOBERFEST
+   Cores: Preto (#1c1917), Vermelho Bávaro (#b91c1c), Dourado Mostarda (#d97706),
+   Fundo Claro Linho (#fef9c3 / #f5f5f4).
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  background-color: #f7f5f0;
+  color: #262626;
+  padding: 15px;
+}
+
+/* ==========================================================================
+   2. LAYOUT DESKTOP PADRÃO (CSS GRID + GRID-TEMPLATE-AREAS)
+   Estrutura:
+   - Header ocupa as 2 colunas no topo
+   - Nav ocupa as 2 colunas abaixo do header (horizontal)
+   - Main (70%) e Aside (30%) lado a lado no corpo
+   - Footer ocupa as 2 colunas na base
+   ========================================================================== */
+.grid-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2.5fr 1fr;
+  grid-template-areas:
+    "header header"
+    "nav    nav"
+    "main   aside"
+    "footer footer";
+  gap: 15px;
+}
+
+/* Mapeamento das Áreas */
+.area-header { grid-area: header; }
+.area-nav    { grid-area: nav; }
+.area-main   { grid-area: main; }
+.area-aside  { grid-area: aside; }
+.area-footer { grid-area: footer; }
+
+/* Estilização Geral dos Blocos */
+.area-header {
+  background-color: #1c1917;
+  color: #d97706;
+  padding: 25px;
+  text-align: center;
+  border-bottom: 4px solid #b91c1c;
+  border-radius: 4px;
+}
+
+.area-header p {
+  color: #f5f5f4;
+  margin-top: 5px;
+  font-size: 0.95rem;
+}
+
+/* Navegação Desktop (Horizontal) */
+.area-nav {
+  background-color: #b91c1c;
+  border-radius: 4px;
+}
+
+.menu-checkbox,
+.menu-icon {
+  display: none; /* No Desktop, o botão hambúrguer fica oculto */
+}
+
+.menu-list {
+  display: flex;
+  justify-content: space-around;
+  list-style: none;
+}
+
+.menu-list a {
+  display: block;
+  padding: 12px 18px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.menu-list a:hover {
+  background-color: #991b1b;
+  color: #fef08a;
+}
+
+/* Conteúdo Principal e Aside */
+.area-main {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 4px;
+  border: 1px solid #e7e5e4;
+}
+
+.area-main h2 {
+  color: #b91c1c;
+  margin-bottom: 10px;
+}
+
+.area-main section + section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px dashed #d6d3d1;
+}
+
+.area-aside {
+  background-color: #fef3c7;
+  border-left: 4px solid #d97706;
+  padding: 20px;
+  border-radius: 4px;
+}
+
+.area-aside h3 {
+  color: #78350f;
+  margin-bottom: 12px;
+}
+
+.area-aside ul {
+  list-style-position: inside;
+}
+
+.area-aside li {
+  margin-bottom: 8px;
+}
+
+/* Rodapé */
+.area-footer {
+  background-color: #1c1917;
+  color: #a8a29e;
+  text-align: center;
+  padding: 15px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+
+/* ==========================================================================
+   3. BREAKPOINT TABLET (Telas com largura máxima de 900px)
+   Objetivo didático:
+   - Demonstrar a flexibilidade do Grid redefinindo grid-template-columns e areas.
+   - O Aside passa para baixo do Main (ambos ocupando 100% da largura).
+   - O menu ainda permanece horizontal, mas ajustado.
+   ========================================================================== */
+@media screen and (max-width: 900px) {
+
+  /* Redefinimos para 1 coluna só.
+     O Aside agora vai para baixo do Main antes do Rodapé */
+  .grid-container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "nav"
+      "main"
+      "aside"
+      "footer";
+  }
+
+  /* Ajustamos espaçamentos internos para caber melhor na tela média */
+  .area-header {
+    padding: 20px;
+  }
+
+  .area-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .area-aside {
+    border-left: none;
+    border-top: 4px solid #d97706; /* Borda destacada vai pro topo no tablet */
+  }
+}
+
+
+/* ==========================================================================
+   4. BREAKPOINT MOBILE (Telas com largura máxima de 600px)
+   Objetivo didático:
+   - O menu horizontal se transforma em acordeon (sanfona).
+   - Ao tocar no botão "Menu", a lista se expande em coluna única.
+   - Aplica conceito puro de CSS com checkbox oculto (:checked + seletor adjacente).
+   ========================================================================== */
+@media screen and (max-width: 600px) {
+
+  /* Exibe a barra de ativação (ícone hambúrguer) */
+  .menu-icon {
+    display: block;
+    background-color: #991b1b;
+    color: #ffffff;
+    padding: 12px 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    user-select: none;
+  }
+
+  .menu-icon:hover {
+    background-color: #7f1d1d;
+  }
+
+  /* Oculta a lista por padrão no Mobile */
+  .menu-list {
+    display: none;
+    flex-direction: column;
+    background-color: #b91c1c;
+  }
+
+  /* EFEITO ACORDEON:
+     Quando a checkbox oculta estiver :checked, exibe a lista de links */
+  .menu-checkbox:checked ~ .menu-list {
+    display: flex;
+  }
+
+  .menu-list a {
+    padding: 12px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* Reduz padding geral para economizar espaço de tela em celular */
+  body {
+    padding: 8px;
+  }
+
+  .area-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .area-main, .area-aside {
+    padding: 15px;
+  }
+}

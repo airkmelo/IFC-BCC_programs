@@ -1,0 +1,61 @@
+p {
+    color:black;
+    text-align: justify;
+}
+h1 {
+    color:blue
+}
+h2 {
+    color:green
+}
+header {
+    background-color: lightgray;
+    padding: 10px;
+    text-align: center;
+}
+header h1 {
+    font-size: 3rem;
+    color:purple;
+    margin: 0;
+}
+header h2 {
+    font-size: 1.5rem;
+    color:darkorange;
+    margin: 0;
+}
+header img {
+    width:24rem;
+    height: auto;
+}
+nav {
+    background-color: lightgray;
+    text-align: center;
+    padding: 5px;
+}
+.navbar {
+    background-color: lightgray;
+    overflow: hidden;
+}
+.navitem{
+    list-style: none;
+    font-size: 1.2rem;
+}
+.navitem li{
+    display: inline;
+}
+.navitem a{
+    text-decoration: underline;
+}
+.navitem a:hover{
+    background-color: darkgray;
+    color: black;
+}
+main {
+    background-color: rgb(194, 194, 194);
+    padding: 20px;
+}
+footer {
+    background-color: darkgray;
+    font-size: 0.8rem;
+    padding: 10px;
+}

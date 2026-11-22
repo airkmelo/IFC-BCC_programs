@@ -1,0 +1,25 @@
+
+
+.container {
+    display: grid;
+    height: 100vh;
+    /*grid-template-columns: repeat(3,1fr);*/
+    /*grid-template-rows: repeat(3,1fr);*/
+    grid-template-rows: 15% 6% 69% 10%;
+    grid-template-columns: repeat(4,1f);
+
+}
+.cx1 {
+    background-color: blue;
+    grid-column: 1/4;
+}
+.cx2,.cx4{
+    background-color: yellow;
+}
+.cx3 {
+    background-color: red;
+}
+.cx5 {
+    background-color: aqua;
+    grid-column: 1/4;
+}

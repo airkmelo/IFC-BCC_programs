@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .item1 {
+            padding: 50px;
+            text-align: center;
+            border-radius: 5px;
+            background-color: lightskyblue;
+            order: 1;
+            flex-grow: 2;
+            flex-shrink: 2;
+            align-self:center;
+        }
+        .item2 {
+            padding: 50px;
+            text-align: center;
+            border-radius: 5px;
+            background-color: rgb(139, 201, 25);
+            flex-grow: 2;
+            flex-shrink: 2;
+            align-self: center;
+        }
+        .item3 {
+            padding: 50px;
+            text-align: center;
+            border-radius: 5px;
+            background-color: rgb(70, 194, 111);
+            order: 3;
+            flex-grow: 3;
+            flex-shrink: 2;
+            align-self: center;
+        }
+        .container {
+                height: 500px;
+                background-color: khaki;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                flex-flow: row wrap;
+                gap: 20px 20px ;
+            }
+        
+    </style>
+</head>
+<body>
+    <main class="container">
+        <section class="item1"> Item 1</section>
+        <section class="item2"> Item 2</section>
+        <section class="item3"> Item 3</section>
+        <section class="item1"> Item 1</section>
+        <section class="item2"> Item 2</section>
+        <section class="item3"> Item 3</section>
+        <section class="item1"> Item 1</section>
+        <section class="item2"> Item 2</section>
+        <section class="item3"> Item 3</section>
+        <section class="item1"> Item 1</section>
+        <section class="item2"> Item 2</section>
+        <section class="item3"> Item 3</section>
+
+    </main>
+</body>
+</html>

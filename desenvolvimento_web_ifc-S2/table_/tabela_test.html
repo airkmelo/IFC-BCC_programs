@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Tabela de Notas</title>
+
+</head>
+<body>
+
+  <table border="1">
+  <thead>
+    <!-- Linha 1 do cabeçalho: Título Geral -->
+    <tr>
+      <th colspan="6">
+        Boletim Acadêmico
+      </th>
+    </tr>
+    <!-- Linha 2 do cabeçalho: Informações da Disciplina -->
+    <tr>
+      <th colspan="6">
+        <strong>Disciplina:</strong> Desenvolvimento Web I &nbsp;|&nbsp; 
+        <strong>Professor:</strong> Carlos Silva
+      </th>
+    </tr>
+    <!-- Linha 3 do cabeçalho: Nome das Colunas -->
+    <tr>
+      <th scope="col">Matrícula</th>
+      <th scope="col">Nome do Aluno</th>
+      <th scope="col">Nota 1</th>
+      <th scope="col">Nota 2</th>
+	  <th scope="col">Nota 3</th>
+      <th scope="col">Média Final</th>
+    </tr>
+  </thead>
+
+    <tbody>
+      <tr>
+        <td>202601</td>
+        <td>Ana Souza</td>
+        <td>8.5</td>
+        <td>9.0</td>
+        <td>8.75</td>
+        <!-- O rowspan="5" faz esta célula ocupar as 5 linhas do tbody -->
+        <td rowspan="5" class="media-geral">7.70</td>
+      </tr>
+      <tr>
+        <td>202602</td>
+        <td>Bruno Lima</td>
+        <td>6.0</td>
+        <td>7.0</td>
+        <td>6.50</td>
+        <!-- Repare que nas linhas seguintes NÃO colocamos a 6ª tag <td> -->
+      </tr>
+      <tr>
+        <td>202603</td>
+        <td>Carla Mendes</td>
+        <td>9.0</td>
+        <td>10.0</td>
+        <td>9.50</td>
+      </tr>
+      <tr>
+        <td>202604</td>
+        <td>Daniel Rocha</td>
+        <td>5.5</td>
+        <td>6.0</td>
+        <td>5.75</td>
+      </tr>
+      <tr>
+        <td>202605</td>
+        <td>Eduarda Alves</td>
+        <td>7.5</td>
+        <td>8.5</td>
+        <td>8.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

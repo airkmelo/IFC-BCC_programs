@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade Prática: Box Model, Display e Position</title>
+    <style>
+
+        body{
+            background-color: antiquewhite;
+        }
+        nav {
+            background-color: aquamarine;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            justify-content: center;
+            height: 75px;
+            align-items: center;
+            display: flex;
+        }
+        li a {
+            text-decoration: none;
+            color: black;
+            
+        }
+        nav ul li{
+            display: inline;
+            margin: 10px;
+            
+        }
+        li a:hover {
+            color: darkgray;
+        }
+        nav ul{
+            list-style: none; 
+        }
+        img {
+            width: 400px;
+            float: left;
+            margin: 0px 30px 0px 0px;
+            z-index: 20;
+        }
+
+        #box-model {
+            display: block;
+        }
+        #instrucoes {
+            display: block;
+
+        }
+        #display {
+            display: block;
+         
+
+        }
+        #position {
+            display: block;
+         
+        }
+        
+       h1{
+        color: rgb(18, 18, 126);
+       }
+       h2 {
+        color: brown;
+       }
+       header{
+            display: block;
+          
+
+       }
+       footer {
+            text-align: center;
+            background-color: cornflowerblue;
+       }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#instrucoes">Orientações</a></li>
+            <li><a href="#box-model">Box Model</a></li>
+            <li><a href="#display">Display</a></li>
+            <li><a href="#position">Position</a></li>
+        </ul>
+    </nav>
+    <!-- Cabeçalho com imagem de destaque -->
+    <header id ="topo">
+        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80" alt="Banner sobre Desenvolvimento Web e Código CSS" width="100%" height="auto">
+        <h1 >Guia Prático de CSS: Box Model, Display e Posicionamento</h1>
+        <p>Utilize esta estrutura semântica para aplicar os conceitos vistos em aula e estilizar a página via CSS.</p>
+    </header>
+
+    <!-- Navegação com 4 links em lista (Destinada a ficar fixa/sticky no topo ao rolar) -->
+    
+
+    <!-- Conteúdo principal da página -->
+    <main>
+
+        <!-- Seção de Instruções/Enunciado da Atividade -->
+        <article id="instrucoes">
+            <h2>Enunciado da Atividade Prática</h2>
+            <p><strong>Objetivo:</strong> O estudante deve estilizar este documento HTML aplicando folha de estilos (CSS) externa ou incorporada, demonstrando domínio sobre o dimensionamento de elementos, tipos de exibição e controle de fluxo visual.</p>
+            <p><strong>Requisitos obrigatórios:</strong></p>
+            <ol>
+                <li>O menu de navegação (<code>&lt;nav&gt;</code>) deve permanecer fixo no topo da viewport conforme a rolagem da página ocorre (utilizando <code>position: sticky</code> ou <code>position: fixed</code> com <code>z-index</code> adequado).</li>
+                <li>Aplicar a propriedade <code>box-sizing: border-box</code> e demonstrar o controle de margens, preenchimentos (paddings) e bordas nas seções.</li>
+                <li>Diferenciar visualmente os elementos de bloco e elementos de linha, além de praticar a conversão para <code>inline-block</code>.</li>
+                <li>Criar um botão flutuante de suporte/contato no rodapé com posicionamento fixo na janela.</li>
+            </ol>
+        </article>
+
+        <!-- Seção 1: Box Model -->
+        <article id="box-model">
+            <h2>1. O Modelo de Caixas (Box Model) e Box-Sizing</h2>
+            <p>Todo elemento dentro do documento HTML é renderizado pelo navegador como uma caixa retangular. Essa representação é composta por quatro camadas concêntricas fundamentais:</p>
+            <ul>
+                <li><strong>Content (Conteúdo):</strong> A área interna onde o texto, imagem ou mídia é exibido.</li>
+                <li><strong>Padding (Preenchimento):</strong> O espaço interno entre o conteúdo e a borda da caixa.</li>
+                <li><strong>Border (Borda):</strong> A linha que contorna o preenchimento e o conteúdo.</li>
+                <li><strong>Margin (Margem):</strong> O espaçamento externo que afasta a caixa de outros elementos adjacentes.</li>
+            </ul>
+            <p>Por padrão, a especificação do CSS define <code>box-sizing: content-box</code>. Nesse modo, quando definimos uma largura fixa (por exemplo, <code>width: 300px</code>), a adição de padding e bordas aumentará a largura física total da caixa na tela. Ao utilizar <code>box-sizing: border-box</code>, o navegador recalcula automaticamente a área de conteúdo para que bordas e paddings fiquem contidos dentro da largura total informada, simplificando consideravelmente a criação de layouts responsivos e previsíveis.</p>
+        </article>
+
+        <!-- Seção 2: Display -->
+        <article id="display">
+            <h2>2. A Propriedade Display: Elementos de Bloco e de Linha</h2>
+            <p>A propriedade <code>display</code> governa o comportamento estrutural de um elemento no fluxo normal do documento HTML:</p>
+            <p><strong>Elementos de Nível de Bloco (Block-level):</strong> Por padrão, iniciam em uma nova linha e ocupam toda a largura horizontal disponível no elemento pai. Tags estruturais como <code>&lt;h1&gt;</code> até <code>&lt;h6&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;ul&gt;</code> e <code>&lt;footer&gt;</code> aceitam propriedades explícitas de largura (width), altura (height), margens e preenchimentos verticais.</p>
+            <p><strong>Elementos de Nível de Linha (Inline):</strong> Ocupam apenas a área necessária para envolver o seu próprio conteúdo e não provocam quebra de linha, fluindo lado a lado com textos e outros elementos inline. Exemplos incluem <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;em&gt;</code> e <code>&lt;i&gt;</code>. Elementos inline puros não respeitam valores configurados de largura e altura.</p>
+            <p><strong>O valor Inline-Block e Ocultação:</strong> Para manter o elemento alinhado horizontalmente sem quebra de linha, mas permitindo o controle exato de altura, largura e margens, utilizamos <code>display: inline-block</code>. Quando precisamos ocultar um nó na interface, <code>display: none</code> remove totalmente o elemento do fluxo da página, enquanto <code>visibility: hidden</code> apenas torna o conteúdo invisível, preservando o espaço vazio que ele ocupava.</p>
+        </article>
+
+        <!-- Seção 3: Position -->
+        <article id="position">
+            <h2>3. Posicionamento de Elementos (Position) e z-index</h2>
+            <p>A propriedade <code>position</code> determina o algoritmo de coordenadas e a referência espacial de um elemento na tela:</p>
+            <ul>
+                <li><strong>Static:</strong> É o comportamento padrão. O elemento segue a ordem natural do fluxo HTML e desconsidera propriedades de deslocamento como <code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code> e <code>z-index</code>.</li>
+                <li><strong>Relative:</strong> Mantém o espaço original ocupado pelo elemento no fluxo, mas permite deslocá-lo a partir de sua posição de origem por meio das coordenadas de direção.</li>
+                <li><strong>Absolute:</strong> Retira o elemento completamente do fluxo normal do documento. Seu posicionamento é calculado em relação ao primeiro ancestral posicionado (ou seja, cujo position seja diferente de <code>static</code>). Caso não encontre nenhum ancestral posicionado, toma como referência a própria janela do navegador.</li>
+                <li><strong>Fixed:</strong> Fixa o elemento em relação à janela de visualização (viewport). O nó não se desloca mesmo durante a rolagem de página, sendo ideal para barras de alerta e botões flutuantes.</li>
+                <li><strong>Sticky:</strong> Funciona como um elemento híbrido. Ele se comporta como <code>relative</code> dentro do seu fluxo original até atingir um limite definido (como <code>top: 0</code>), momento no qual passa a se comportar como elemento fixo enquanto o usuário rola a janela.</li>
+            </ul>
+            <p>A propriedade <code>z-index</code> define a ordem de sobreposição no eixo tridimensional (profundidade). Ela tem efeito em elementos cujo <code>position</code> seja <code>relative</code>, <code>absolute</code>, <code>fixed</code> ou <code>sticky</code>, garantindo que cabeçalhos e caixas sobrepostas fiquem acima de textos de fundo.</p>
+        </article>
+
+    </main>
+
+    <!-- Rodapé da página -->
+    <footer>
+        <p>&copy; 2026 - Laboratório de Desenvolvimento Web. Todos os direitos reservados.</p>
+        <!-- Elemento de ação para exercício prático de position: fixed -->
+        <a href="#topo" class="botao-flutuante">Voltar ao topo</a>
+    </footer>
+
+</body>
+</html>
