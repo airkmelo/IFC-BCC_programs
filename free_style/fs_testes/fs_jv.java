@@ -16,5 +16,7 @@ public class fs_jv {
         in.nextLine();
         double t = Math.PI * Math.pow(r,2);
         System.out.printf("Area do círculo: %.2f%n", t);
+
+        in.close();
        }
 }

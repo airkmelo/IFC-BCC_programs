@@ -3,7 +3,6 @@ package lightspeed;
 import java.util.Scanner;
 import java.util.Locale;
 
-
 public class lightspeed_dilatation_calculator {
     public static void main(String[] args) {
         //int c = 300_000_000;
